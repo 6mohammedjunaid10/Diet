@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Track your calories, find healthy recipes, and create personalized diet plans. Your ultimate companion for weight loss, weight gain, and healthy living.">
+    <meta name="keywords" content="diet, food, calories, weight loss, weight gain, healthy living, calorie counter, nutrition, meal plan, diet tracker">
+    
+    <!-- AdSense Auto Ads Meta Tag - Required for Auto Ads -->
+    <!-- Replace 'YOUR_ADSENSE_PUB_ID' with your actual AdSense Publisher ID -->
+    <meta name="google-adsense-account" content="ca-pub-YOUR_ADSENSE_PUB_ID">
+    
+    <title>Dietaura - Your Health Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f7f7f7; /* Light grey background */
+            color: #333; /* Dark text */
+        }
+        .luxury-gradient {
+            background: linear-gradient(135deg, #e0e0e0 0%, #f7f7f7 100%);
+        }
+        .luxury-button {
+            background: #5CB85C;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .luxury-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(92, 184, 92, 0.4);
+        }
+        input, select {
+            background: #fff;
+            border: 1px solid #ccc;
+            color: #333;
+        }
+        .card-image {
+            object-fit: cover;
+            object-position: center;
+        }
+        .hero-image {
+            background-image: url('https://placehold.co/1000x700/D3D3D3/000000?text=Food+Bowl');
+            background-size: cover;
+            background-position: center;
+            border-radius: 1rem;
+        }
+        /* AdSense Placeholder Styling */
+        .adsense-placeholder {
+            background: #e0e0e0;
+            border: 1px dashed #999;
+            color: #666;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.75rem;
+        }
+    </style>
+</head>
+<body class="p-6 md:p-12">
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto rounded-3xl p-6 md:p-12 luxury-gradient shadow-2xl">
+
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-16">
+            <h1 class="text-3xl font-bold text-gray-800">Dietaura</h1>
+            <nav class="hidden md:flex space-x-6 text-gray-600 items-center">
+                <a href="#" class="hover:text-gray-900 font-medium" id="nav-home">Home</a>
+                <a href="#" class="hover:text-gray-900 font-medium" id="nav-blog">Blog</a>
+                <a href="#" class="hover:text-gray-900 font-medium" id="nav-contact">Contact</a>
+                <select id="language-switcher" class="bg-gray-100 p-2 rounded-lg text-sm">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <div class="flex flex-col lg:flex-row items-center justify-between mb-16 rounded-2xl overflow-hidden bg-white shadow-lg">
+            <div class="p-8 lg:p-12 text-center lg:text-left flex-1">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 tracking-tight mb-4" id="hero-heading">
+                    Eat Smart, Live Better
+                </h1>
+                <p class="text-base md:text-lg text-gray-500 max-w-xl mb-6" id="hero-paragraph">
+                    Track your calories and create a personalized diet plan.
+                </p>
+                <a href="#calculator" class="luxury-button py-3 px-8 rounded-full font-bold text-lg inline-block" id="start-button">
+                    START COUNTING CALORIES
+                </a>
+            </div>
+            <div class="w-full lg:w-1/2 h-80 lg:h-[450px] hero-image"></div>
+        </div>
+
+        <!-- AdSense Ad Unit Placeholder -->
+        <div class="adsense-placeholder" id="adsense-hero-ad">
+            <!-- This is where you will paste your first AdSense ad code from your account. -->
+            Ad unit placeholder (e.g., Leaderboard ad)
+        </div>
+
+        <!-- Features Section -->
+        <section class="mb-16 text-center">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="flex flex-col items-center bg-white p-8 rounded-2xl shadow-md">
+                    <div class="text-3xl text-green-500 mb-4">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800" id="feature-1-title">Calorie Counter</h3>
+                    <p class="text-gray-500 text-center" id="feature-1-text">Easily search for foods and count calories and nutrients.</p>
+                </div>
+                <div class="flex flex-col items-center bg-white p-8 rounded-2xl shadow-md">
+                    <div class="text-3xl text-green-500 mb-4">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800" id="feature-2-title">Personalized Diet Plans</h3>
+                    <p class="text-gray-500 text-center" id="feature-2-text">Get custom meal plans based on your goals and preferences.</p>
+                </div>
+                <div class="flex flex-col items-center bg-white p-8 rounded-2xl shadow-md">
+                    <div class="text-3xl text-green-500 mb-4">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800" id="feature-3-title">Share With Friends</h3>
+                    <p class="text-gray-500 text-center" id="feature-3-text">Share your diet plan with friends and track their progress.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- AdSense Ad Unit Placeholder -->
+        <div class="adsense-placeholder" id="adsense-features-ad">
+            <!-- This is where you will paste your second AdSense ad code from your account. -->
+            Ad unit placeholder (e.g., In-article ad)
+        </div>
+
+        <!-- Food Database Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8 text-center" id="discover-heading">Discover Foods in Our Database</h2>
+            
+            <!-- Search Bar -->
+            <div class="relative max-w-lg mx-auto mb-12">
+                <input type="text" placeholder="Search for foods..." class="w-full p-4 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 pl-12 shadow-sm" id="search-placeholder">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            
+            <!-- Food Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Food Card 1: Paneer Butter Masala -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <img class="w-full h-32 md:h-48 object-cover card-image" src="https://placehold.co/400x300/e0e0e0/555555?text=Paneer+Butter+Masala" alt="A bowl of Paneer Butter Masala.">
+                    <div class="p-4 text-center">
+                        <h3 class="text-sm md:text-base font-semibold text-gray-800" id="food-1-title">Paneer Butter Masala</h3>
+                        <p class="mt-1 text-gray-500 font-bold text-sm" id="food-1-kcal">350 kcal</p>
+                    </div>
+                </div>
+                <!-- ... other food cards ... -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <img class="w-full h-32 md:h-48 object-cover card-image" src="https://placehold.co/400x300/e0e0e0/555555?text=Chicken+Biryani" alt="A plate of Chicken Biryani.">
+                    <div class="p-4 text-center">
+                        <h3 class="text-sm md:text-base font-semibold text-gray-800" id="food-2-title">Chicken Biryani</h3>
+                        <p class="mt-1 text-gray-500 font-bold text-sm" id="food-2-kcal">280 kcal</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <img class="w-full h-32 md:h-48 object-cover card-image" src="https://placehold.co/400x300/e0e0e0/555555?text=Vegetable+Stir-Fry" alt="A bowl of fresh vegetable stir-fry.">
+                    <div class="p-4 text-center">
+                        <h3 class="text-sm md:text-base font-semibold text-gray-800" id="food-3-title">Vegetable Stir-Fry</h3>
+                        <p class="mt-1 text-gray-500 font-bold text-sm" id="food-3-kcal">150 kcal</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <img class="w-full h-32 md:h-48 object-cover card-image" src="https://placehold.co/400x300/e0e0e0/555555?text=Dosa" alt="A folded Dosa with chutney.">
+                    <div class="p-4 text-center">
+                        <h3 class="text-sm md:text-base font-semibold text-gray-800" id="food-4-title">Dosa</h3>
+                        <p class="mt-1 text-gray-500 font-bold text-sm" id="food-4-kcal">210 kcal</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <img class="w-full h-32 md:h-48 object-cover card-image" src="https://placehold.co/400x300/e0e0e0/555555?text=Boiled+Eggs" alt="A plate of boiled eggs sliced in half.">
+                    <div class="p-4 text-center">
+                        <h3 class="text-sm md:text-base font-semibold text-gray-800" id="food-5-title">Boiled Eggs</h3>
+                        <p class="mt-1 text-gray-500 font-bold text-sm" id="food-5-kcal">160 kcal</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <img class="w-full h-32 md:h-48 object-cover card-image" src="https://placehold.co/400x300/e0e0e0/555555?text=Margherita+Pizza" alt="A delicious slice of Margherita Pizza.">
+                    <div class="p-4 text-center">
+                        <h3 class="text-sm md:text-base font-semibold text-gray-800" id="food-6-title">Margherita Pizza</h3>
+                        <p class="mt-1 text-gray-500 font-bold text-sm" id="food-6-kcal">520 kcal</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <img class="w-full h-32 md:h-48 object-cover card-image" src="https://placehold.co/400x300/e0e0e0/555555?text=Burger" alt="A classic hamburger with all the toppings.">
+                    <div class="p-4 text-center">
+                        <h3 class="text-sm md:text-base font-semibold text-gray-800" id="food-7-title">Burger</h3>
+                        <p class="mt-1 text-gray-500 font-bold text-sm" id="food-7-kcal">450 kcal</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <img class="w-full h-32 md:h-48 object-cover card-image" src="https://placehold.co/400x300/e0e0e0/555555?text=Chocolate+Cake" alt="A slice of rich chocolate cake.">
+                    <div class="p-4 text-center">
+                        <h3 class="text-sm md:text-base font-semibold text-gray-800" id="food-8-title">Chocolate Cake</h3>
+                        <p class="mt-1 text-gray-500 font-bold text-sm" id="food-8-kcal">380 kcal</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AdSense Ad Unit Placeholder -->
+        <div class="adsense-placeholder" id="adsense-food-ad">
+            <!-- This is where you will paste your third AdSense ad code from your account. -->
+            Ad unit placeholder (e.g., Display ad)
+        </div>
+
+        <!-- Calorie Calculator Section -->
+        <section id="calculator" class="mt-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8 text-center" id="calculator-heading">Calorie Calculator</h2>
+            <div class="bg-white rounded-3xl p-8 shadow-lg max-w-3xl mx-auto">
+                <form id="calorie-calculator-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="gender" class="block text-gray-600 font-semibold mb-2" id="label-gender">Gender</label>
+                            <select id="gender" class="w-full p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                                <option value="male" id="option-male">Male</option>
+                                <option value="female" id="option-female">Female</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="age" class="block text-gray-600 font-semibold mb-2" id="label-age">Age (years)</label>
+                            <input type="number" id="age" class="w-full p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="e.g., 25" min="1" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="height" class="block text-gray-600 font-semibold mb-2" id="label-height">Height (cm)</label>
+                            <input type="number" id="height" class="w-full p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="e.g., 170" min="1" required>
+                        </div>
+                        <div>
+                            <label for="weight" class="block text-gray-600 font-semibold mb-2" id="label-weight">Weight (kg)</label>
+                            <input type="number" id="weight" class="w-full p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="e.g., 70" min="1" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="activity" class="block text-gray-600 font-semibold mb-2" id="label-activity">Activity Level</label>
+                        <select id="activity" class="w-full p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="sedentary" id="option-sedentary">Sedentary (little or no exercise)</option>
+                            <option value="light" id="option-light">Lightly Active (light exercise/sports 1-3 days/week)</option>
+                            <option value="moderate" id="option-moderate">Moderately Active (moderate exercise/sports 3-5 days/week)</option>
+                            <option value="active" id="option-active">Very Active (hard exercise/sports 6-7 days a week)</option>
+                            <option value="extra" id="option-extra">Extra Active (very hard exercise & physical job)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="goal" class="block text-gray-600 font-semibold mb-2" id="label-goal">Your Goal</label>
+                        <select id="goal" class="w-full p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="healthy" id="option-healthy">Healthy Living</option>
+                            <option value="loss" id="option-loss">Weight Loss</option>
+                            <option value="gain" id="option-gain">Weight Gain</option>
+                            <option value="muscle" id="option-muscle">Muscle Gain</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-center pt-4">
+                        <button type="submit" class="w-full luxury-button py-3 px-6 rounded-full font-bold text-lg shadow-lg" id="calculate-button">Calculate Calories</button>
+                    </div>
+                </form>
+
+                <div id="results" class="mt-8 text-center hidden">
+                    <div class="bg-gray-100 p-6 rounded-2xl shadow-inner">
+                        <h3 class="text-2xl font-bold text-green-500 mb-2" id="results-heading">Recommended Daily Calories:</h3>
+                        <p class="text-4xl font-extrabold text-gray-800 mb-4" id="calorie-result">0 kcal</p>
+                        <p class="text-sm text-gray-500" id="results-disclaimer">
+                            <span id="disclaimer" class="font-semibold"></span>
+                            <br>
+                            These results are estimates based on standard formulas. For personalized health advice, please consult a healthcare professional or a registered dietitian.
+                        </p>
+                        <button id="shareButton" class="mt-4 luxury-button py-2 px-6 rounded-full font-bold text-base shadow-lg" id="share-button">Share Result</button>
+                        <span id="copy-message" class="text-green-500 text-sm ml-4 hidden" id="copy-text">Copied to clipboard!</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer with AdSense Policy Links -->
+        <footer class="mt-16 text-center text-sm text-gray-500">
+            <p>&copy; 2024 Dietaura. All Rights Reserved.</p>
+            <div class="mt-2 space-x-4">
+                <a href="#privacy" class="hover:underline">Privacy Policy</a>
+                <a href="#terms" class="hover:underline">Terms of Service</a>
+                <a href="#contact" class="hover:underline">Contact</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript for Calorie Calculator and Language Switching -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('calorie-calculator-form');
+            const resultsDiv = document.getElementById('results');
+            const calorieResult = document.getElementById('calorie-result');
+            const disclaimerSpan = document.getElementById('disclaimer');
+            const shareButton = document.getElementById('shareButton');
+            const copyMessage = document.getElementById('copy-message');
+            const languageSwitcher = document.getElementById('language-switcher');
+            const searchInput = document.getElementById('search-placeholder');
+
+            const translations = {
+                en: {
+                    'nav-home': 'Home',
+                    'nav-blog': 'Blog',
+                    'nav-contact': 'Contact',
+                    'hero-heading': 'Eat Smart, Live Better',
+                    'hero-paragraph': 'Track your calories and create a personalized diet plan.',
+                    'start-button': 'START COUNTING CALORIES',
+                    'feature-1-title': 'Calorie Counter',
+                    'feature-1-text': 'Easily search for foods and count calories and nutrients.',
+                    'feature-2-title': 'Personalized Diet Plans',
+                    'feature-2-text': 'Get custom meal plans based on your goals and preferences.',
+                    'feature-3-title': 'Share With Friends',
+                    'feature-3-text': 'Share your diet plan with friends and track their progress.',
+                    'discover-heading': 'Discover Foods in Our Database',
+                    'search-placeholder': 'Search for foods...',
+                    'food-1-title': 'Paneer Butter Masala',
+                    'food-2-title': 'Chicken Biryani',
+                    'food-3-title': 'Vegetable Stir-Fry',
+                    'food-4-title': 'Dosa',
+                    'food-5-title': 'Boiled Eggs',
+                    'food-6-title': 'Margherita Pizza',
+                    'food-7-title': 'Burger',
+                    'food-8-title': 'Chocolate Cake',
+                    'calculator-heading': 'Calorie Calculator',
+                    'label-gender': 'Gender',
+                    'option-male': 'Male',
+                    'option-female': 'Female',
+                    'label-age': 'Age (years)',
+                    'label-height': 'Height (cm)',
+                    'label-weight': 'Weight (kg)',
+                    'label-activity': 'Activity Level',
+                    'option-sedentary': 'Sedentary (little or no exercise)',
+                    'option-light': 'Lightly Active (light exercise/sports 1-3 days/week)',
+                    'option-moderate': 'Moderately Active (moderate exercise/sports 3-5 days/week)',
+                    'option-active': 'Very Active (hard exercise/sports 6-7 days a week)',
+                    'option-extra': 'Extra Active (very hard exercise & physical job)',
+                    'label-goal': 'Your Goal',
+                    'option-healthy': 'Healthy Living',
+                    'option-loss': 'Weight Loss',
+                    'option-gain': 'Weight Gain',
+                    'option-muscle': 'Muscle Gain',
+                    'calculate-button': 'Calculate Calories',
+                    'results-heading': 'Recommended Daily Calories:',
+                    'results-disclaimer': 'These results are estimates based on standard formulas. For personalized health advice, please consult a healthcare professional or a registered dietitian.',
+                    'share-button': 'Share Result',
+                    'copy-text': 'Copied to clipboard!',
+                    'disclaimer-loss': 'For Weight Loss: a healthy deficit of approximately 500 calories per day.',
+                    'disclaimer-gain': 'For Weight Gain: a surplus of approximately 500 calories per day to build muscle and mass.',
+                    'disclaimer-muscle': 'For Muscle Gain: a moderate surplus of 300 calories per day for gradual, healthy gains.',
+                    'disclaimer-healthy': 'For Healthy Living: this is your maintenance calorie intake to sustain your current weight.'
+                },
+                es: {
+                    'nav-home': 'Inicio',
+                    'nav-blog': 'Blog',
+                    'nav-contact': 'Contacto',
+                    'hero-heading': 'Come Inteligente, Vive Mejor',
+                    'hero-paragraph': 'Sigue tus calorías y crea un plan de dieta personalizado.',
+                    'start-button': 'EMPIEZA A CONTAR CALORÍAS',
+                    'feature-1-title': 'Contador de Calorías',
+                    'feature-1-text': 'Busca fácilmente alimentos y cuenta calorías y nutrientes.',
+                    'feature-2-title': 'Planes de Dieta Personalizados',
+                    'feature-2-text': 'Obtén planes de comidas personalizados según tus metas y preferencias.',
+                    'feature-3-title': 'Comparte con Amigos',
+                    'feature-3-text': 'Comparte tu plan de dieta con amigos y sigue su progreso.',
+                    'discover-heading': 'Descubre Alimentos en Nuestra Base de Datos',
+                    'search-placeholder': 'Buscar alimentos...',
+                    'food-1-title': 'Paneer Butter Masala',
+                    'food-2-title': 'Biryani de Pollo',
+                    'food-3-title': 'Salteado de Verduras',
+                    'food-4-title': 'Dosa',
+                    'food-5-title': 'Huevos Duros',
+                    'food-6-title': 'Pizza Margherita',
+                    'food-7-title': 'Hamburguesa',
+                    'food-8-title': 'Pastel de Chocolate',
+                    'calculator-heading': 'Calculadora de Calorías',
+                    'label-gender': 'Género',
+                    'option-male': 'Hombre',
+                    'option-female': 'Mujer',
+                    'label-age': 'Edad (años)',
+                    'label-height': 'Altura (cm)',
+                    'label-weight': 'Peso (kg)',
+                    'label-activity': 'Nivel de Actividad',
+                    'option-sedentary': 'Sedentario (poco o ningún ejercicio)',
+                    'option-light': 'Activo Ligero (ejercicio/deportes ligeros 1-3 días/semana)',
+                    'option-moderate': 'Activo Moderado (ejercicio/deportes moderados 3-5 días/semana)',
+                    'option-active': 'Muy Activo (ejercicio/deportes intensos 6-7 días a la semana)',
+                    'option-extra': 'Extra Activo (ejercicio muy intenso y trabajo físico)',
+                    'label-goal': 'Tu Objetivo',
+                    'option-healthy': 'Vida Saludable',
+                    'option-loss': 'Pérdida de Peso',
+                    'option-gain': 'Aumento de Peso',
+                    'option-muscle': 'Aumento Muscular',
+                    'calculate-button': 'Calcular Calorías',
+                    'results-heading': 'Calorías Diarias Recomendadas:',
+                    'results-disclaimer': 'Estos resultados son estimaciones basadas en fórmulas estándar. Para obtener un consejo de salud personalizado, consulta a un profesional de la salud o a un dietista registrado.',
+                    'share-button': 'Compartir Resultado',
+                    'copy-text': 'Copiado al portapapeles!',
+                    'disclaimer-loss': 'Para la Pérdida de Peso: un déficit saludable de aproximadamente 500 calorías por día.',
+                    'disclaimer-gain': 'Para el Aumento de Peso: un excedente de aproximadamente 500 calorías por día para construir músculo y masa.',
+                    'disclaimer-muscle': 'Para el Aumento Muscular: un excedente moderado de 300 calorías por día para ganancias graduales y saludables.',
+                    'disclaimer-healthy': 'Para una Vida Saludable: esta es tu ingesta de calorías de mantenimiento para sostener tu peso actual.'
+                },
+                hi: {
+                    'nav-home': 'होम',
+                    'nav-blog': 'ब्लॉग',
+                    'nav-contact': 'संपर्क',
+                    'hero-heading': 'स्मार्ट खाएं, बेहतर जिएं',
+                    'hero-paragraph': 'अपनी कैलोरी ट्रैक करें और एक व्यक्तिगत डाइट प्लान बनाएं।',
+                    'start-button': 'कैलोरी गिनना शुरू करें',
+                    'feature-1-title': 'कैलोरी काउंटर',
+                    'feature-1-text': 'आसानी से भोजन खोजें और कैलोरी और पोषक तत्वों की गणना करें।',
+                    'feature-2-title': 'व्यक्तिगत डाइट प्लान',
+                    'feature-2-text': 'अपने लक्ष्यों और प्राथमिकताओं के आधार पर कस्टम मील प्लान प्राप्त करें।',
+                    'feature-3-title': 'दोस्तों के साथ शेयर करें',
+                    'feature-3-text': 'अपने दोस्तों के साथ अपना डाइट प्लान शेयर करें और उनकी प्रगति को ट्रैक करें।',
+                    'discover-heading': 'हमारे डेटाबेस में खाद्य पदार्थ खोजें',
+                    'search-placeholder': 'खाद्य पदार्थों की खोज करें...',
+                    'food-1-title': 'पनीर बटर मसाला',
+                    'food-2-title': 'चिकन बिरयानी',
+                    'food-3-title': 'वेजिटेबल स्टिर-फ्राई',
+                    'food-4-title': 'डोसा',
+                    'food-5-title': 'उबले अंडे',
+                    'food-6-title': 'मार्गेरीटा पिज्जा',
+                    'food-7-title': 'बर्गर',
+                    'food-8-title': 'चॉकलेट केक',
+                    'calculator-heading': 'कैलोरी कैलकुलेटर',
+                    'label-gender': 'लिंग',
+                    'option-male': 'पुरुष',
+                    'option-female': 'महिला',
+                    'label-age': 'आयु (वर्ष)',
+                    'label-height': 'ऊंचाई (सेमी)',
+                    'label-weight': 'वजन (किग्रा)',
+                    'label-activity': 'गतिविधि स्तर',
+                    'option-sedentary': 'गतिहीन (कम या कोई व्यायाम नहीं)',
+                    'option-light': 'हल्का सक्रिय (हल्का व्यायाम/खेल 1-3 दिन/सप्ताह)',
+                    'option-moderate': 'मध्यम सक्रिय (मध्यम व्यायाम/खेल 3-5 दिन/सप्ताह)',
+                    'option-active': 'बहुत सक्रिय (कठिन व्यायाम/खेल 6-7 दिन/सप्ताह)',
+                    'option-extra': 'अत्यधिक सक्रिय (बहुत कठिन व्यायाम और शारीरिक नौकरी)',
+                    'label-goal': 'आपका लक्ष्य',
+                    'option-healthy': 'स्वस्थ जीवन',
+                    'option-loss': 'वजन घटाना',
+                    'option-gain': 'वजन बढ़ाना',
+                    'option-muscle': 'मांसपेशियां बढ़ाना',
+                    'calculate-button': 'कैलोरी की गणना करें',
+                    'results-heading': 'अनुशंसित दैनिक कैलोरी:',
+                    'results-disclaimer': 'ये परिणाम मानक सूत्रों पर आधारित अनुमान हैं। व्यक्तिगत स्वास्थ्य सलाह के लिए, कृपया किसी स्वास्थ्य पेशेवर या पंजीकृत आहार विशेषज्ञ से परामर्श करें।',
+                    'share-button': 'परिणाम शेयर करें',
+                    'copy-text': 'क्लिपबोर्ड में कॉपी किया गया!',
+                    'disclaimer-loss': 'वजन घटाने के लिए: प्रति दिन लगभग 500 कैलोरी का स्वस्थ घाटा।',
+                    'disclaimer-gain': 'वजन बढ़ाने के लिए: मांसपेशी और द्रव्यमान बनाने के लिए प्रति दिन लगभग 500 कैलोरी का अधिशेष।',
+                    'disclaimer-muscle': 'मांसपेशियां बढ़ाने के लिए: क्रमिक, स्वस्थ लाभ के लिए प्रति दिन 300 कैलोरी का मध्यम अधिशेष।',
+                    'disclaimer-healthy': 'स्वस्थ जीवन के लिए: यह आपके वर्तमान वजन को बनाए रखने के लिए आपकी रखरखाव कैलोरी का सेवन है।'
+                }
+            };
+
+            const updateLanguage = (lang) => {
+                const currentTranslations = translations[lang];
+                for (const key in currentTranslations) {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
+                            element.setAttribute('placeholder', currentTranslations[key]);
+                        } else {
+                            element.textContent = currentTranslations[key];
+                        }
+                    }
+                }
+                localStorage.setItem('selectedLanguage', lang);
+            };
+
+            languageSwitcher.addEventListener('change', (event) => {
+                updateLanguage(event.target.value);
+            });
+
+            const savedLanguage = localStorage.getItem('selectedLanguage');
+            if (savedLanguage) {
+                languageSwitcher.value = savedLanguage;
+                updateLanguage(savedLanguage);
+            } else {
+                updateLanguage('en');
+            }
+
+            // Calorie Calculator functionality
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                const gender = document.getElementById('gender').value;
+                const age = parseFloat(document.getElementById('age').value);
+                const height = parseFloat(document.getElementById('height').value);
+                const weight = parseFloat(document.getElementById('weight').value);
+                const activity = document.getElementById('activity').value;
+                const goal = document.getElementById('goal').value;
+
+                if (!age || !height || !weight || age <= 0 || height <= 0 || weight <= 0) {
+                    calorieResult.textContent = 'Please enter valid numbers.';
+                    disclaimerSpan.textContent = '';
+                    resultsDiv.classList.remove('hidden');
+                    return;
+                }
+
+                let bmr;
+                if (gender === 'male') {
+                    bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+                } else {
+                    bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+                }
+
+                const activityMultipliers = {
+                    sedentary: 1.2,
+                    light: 1.375,
+                    moderate: 1.55,
+                    active: 1.725,
+                    extra: 1.9
+                };
+
+                const tdee = bmr * activityMultipliers[activity];
+
+                let finalCalories;
+                let disclaimerText = '';
+                let goalText = '';
+                const currentLang = languageSwitcher.value;
+                switch (goal) {
+                    case 'loss':
+                        finalCalories = tdee - 500;
+                        disclaimerText = translations[currentLang]['disclaimer-loss'];
+                        goalText = translations[currentLang]['option-loss'];
+                        break;
+                    case 'gain':
+                        finalCalories = tdee + 500;
+                        disclaimerText = translations[currentLang]['disclaimer-gain'];
+                        goalText = translations[currentLang]['option-gain'];
+                        break;
+                    case 'muscle':
+                        finalCalories = tdee + 300;
+                        disclaimerText = translations[currentLang]['disclaimer-muscle'];
+                        goalText = translations[currentLang]['option-muscle'];
+                        break;
+                    case 'healthy':
+                    default:
+                        finalCalories = tdee;
+                        disclaimerText = translations[currentLang]['disclaimer-healthy'];
+                        goalText = translations[currentLang]['option-healthy'];
+                        break;
+                }
+
+                finalCalories = Math.max(finalCalories, gender === 'male' ? 1500 : 1200);
+
+                calorieResult.textContent = `${Math.round(finalCalories)} kcal`;
+                disclaimerSpan.textContent = disclaimerText;
+                resultsDiv.classList.remove('hidden');
+                
+                resultsDiv.dataset.finalCalories = Math.round(finalCalories);
+                resultsDiv.dataset.goalText = goalText;
+            });
+
+            shareButton.addEventListener('click', function() {
+                const finalCalories = resultsDiv.dataset.finalCalories;
+                const goalText = resultsDiv.dataset.goalText;
+
+                if (!finalCalories || !goalText) {
+                    return;
+                }
+
+                const shareText = `My recommended daily calories for ${goalText} is ${finalCalories} kcal. Find out yours with Dietaura!`;
+
+                const tempInput = document.createElement('textarea');
+                tempInput.value = shareText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                copyMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    copyMessage.classList.add('hidden');
+                }, 2000);
+            });
+        });
+    </script>
+
+</body>
+</html>
